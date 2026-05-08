@@ -1,0 +1,22 @@
+---
+title: "البدء السريع"
+description: "إنشاء خادم بسيط في دقائق"
+---
+
+# البدء السريع
+
+مثال أولي لخادم HTTP بسيط:
+
+```ts
+import Majarah from "majarah";
+
+const app = new Majarah()
+  .get("/", () => "Hello from Majarah")
+  .listen(3000);
+
+console.log(`Server running on ${app.server?.port ?? 3000}`);
+```
+
+شغّل التطبيق باستخدام أداة التشغيل المناسبة لمشروعك، ثم افتح:
+
+`http://localhost:3000`

@@ -1,0 +1,10 @@
+{
+  "title": "توثيق مجرة",
+  "root": true,
+  "pages": [
+    "index",
+    "getting-started",
+    "core",
+    "deployment"
+  ]
+}

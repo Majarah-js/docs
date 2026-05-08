@@ -1,0 +1,26 @@
+---
+title: "النشر عبر Docker"
+description: "تجهيز صورة Docker لتطبيق Majarah"
+---
+
+# النشر عبر Docker
+
+يمكنك بناء صورة Docker قياسية لتطبيقك ثم تشغيلها في أي منصة تدعم الحاويات.
+
+## مثال Dockerfile
+
+```dockerfile
+FROM oven/bun:1
+WORKDIR /app
+COPY . .
+RUN bun install
+EXPOSE 3000
+CMD ["bun", "run", "src/index.ts"]
+```
+
+بعدها:
+
+```bash
+docker build -t majarah-app .
+docker run -p 3000:3000 majarah-app
+```

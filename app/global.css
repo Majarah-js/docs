@@ -1,0 +1,1287 @@
+@import "tailwindcss";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+
+@theme {
+  --font-sans: var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-brand-primary: oklch(0.6 0.18 250);
+  /* Professional Indigo */
+  --color-brand-secondary: oklch(0.7 0.12 200);
+  /* Modern Cyan */
+
+  --color-fd-primary: var(--color-brand-primary);
+  --color-fd-primary-foreground: white;
+}
+
+@layer base {
+  :root {
+    --fd-background: 0 0% 100%;
+    --fd-foreground: 240 10% 3.9%;
+    --fd-card: 0 0% 100%;
+    --fd-card-foreground: 240 10% 3.9%;
+    --fd-popover: 0 0% 100%;
+    --fd-popover-foreground: 240 10% 3.9%;
+    --fd-primary: 221.2 83.2% 53.3%;
+    --fd-primary-foreground: 210 40% 98%;
+    --fd-secondary: 240 4.8% 95.9%;
+    --fd-secondary-foreground: 240 5.9% 10%;
+    --fd-muted: 240 4.8% 95.9%;
+    --fd-muted-foreground: 240 3.8% 46.1%;
+    --fd-accent: 240 4.8% 95.9%;
+    --fd-accent-foreground: 240 5.9% 10%;
+    --fd-destructive: 0 84.2% 60.2%;
+    --fd-destructive-foreground: 210 40% 98%;
+    --fd-border: 240 5.9% 90%;
+    --fd-input: 240 5.9% 90%;
+    --fd-ring: 221.2 83.2% 53.3%;
+    --fd-radius: 0.75rem;
+
+    --selection-bg: rgba(59, 130, 246, 0.15);
+  }
+
+  .dark {
+    --fd-background: 240 10% 3.9%;
+    --fd-foreground: 0 0% 98%;
+    --fd-card: 240 10% 3.9%;
+    --fd-card-foreground: 0 0% 98%;
+    --fd-popover: 240 10% 3.9%;
+    --fd-popover-foreground: 0 0% 98%;
+    --fd-primary: 217.2 91.2% 59.8%;
+    --fd-primary-foreground: 222.2 47.4% 11.2%;
+    --fd-secondary: 240 3.7% 15.9%;
+    --fd-secondary-foreground: 0 0% 98%;
+    --fd-muted: 240 3.7% 15.9%;
+    --fd-muted-foreground: 240 5% 64.9%;
+    --fd-accent: 240 3.7% 15.9%;
+    --fd-accent-foreground: 0 0% 98%;
+    --fd-destructive: 0 62.8% 30.6%;
+    --fd-destructive-foreground: 0 0% 98%;
+    --fd-border: 240 3.7% 15.9%;
+    --fd-input: 240 3.7% 15.9%;
+    --fd-ring: 217.2 91.2% 59.8%;
+
+    --selection-bg: rgba(59, 130, 246, 0.3);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-fd-background text-fd-foreground font-sans selection:bg-[var(--selection-bg)];
+    overflow-x: clip;
+  }
+
+  /* Premium Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-fd-muted border-4 border-transparent bg-clip-content rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-fd-muted-foreground/30;
+  }
+}
+
+@layer utilities {
+  .glass-modern {
+    @apply backdrop-blur-xl border bg-white/60 dark:bg-neutral-900/60 border-black/5 dark:border-white/10 supports-[backdrop-filter]:bg-white/30 dark:supports-[backdrop-filter]:bg-neutral-900/30;
+  }
+
+  .noise-panel {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .noise-panel::after {
+    content: "";
+    @apply absolute inset-0 pointer-events-none opacity-[0.015] dark:opacity-[0.03];
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  .premium-shadow {
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.03), 0 2px 4px rgba(0, 0, 0, 0.02), 0 12px 24px rgba(0, 0, 0, 0.03);
+  }
+
+  .dark .premium-shadow {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 2px 4px rgba(0, 0, 0, 0.2), 0 12px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  @keyframes gradient-x {
+
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  .animate-gradient-x {
+    background-size: 200% 200%;
+    animation: gradient-x 3s ease infinite;
+  }
+
+  /* 2025 design trends: glass, soft shadows, bento */
+  .glass-2025 {
+    @apply backdrop-blur-2xl border border-white/10 bg-white/6;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03) inset, 0 4px 24px -4px rgba(0, 0, 0, 0.2), 0 8px 48px -12px rgba(0, 0, 0, 0.25);
+  }
+
+  .glass-2025-strong {
+    @apply backdrop-blur-3xl border border-white/10 bg-white/8;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05) inset, 0 8px 32px -8px rgba(0, 0, 0, 0.3), 0 24px 64px -24px rgba(59, 130, 246, 0.12);
+  }
+
+  .shadow-soft-2025 {
+    box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.15), 0 12px 48px -12px rgba(0, 0, 0, 0.2);
+  }
+
+  .shadow-glow-primary {
+    box-shadow: 0 0 40px -12px rgba(59, 130, 246, 0.4), 0 0 80px -24px rgba(99, 102, 241, 0.2);
+  }
+
+  /* ===== NEW LANDING PAGE 2025 ===== */
+  @keyframes aurora {
+
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+
+    25% {
+      transform: translate(5%, 3%) rotate(3deg) scale(1.05);
+    }
+
+    50% {
+      transform: translate(-3%, 5%) rotate(-2deg) scale(1.02);
+    }
+
+    75% {
+      transform: translate(3%, -5%) rotate(1deg) scale(0.98);
+    }
+  }
+
+  @keyframes float-particle {
+
+    0%,
+    100% {
+      transform: translateY(0px) translateX(0px);
+      opacity: 0.4;
+    }
+
+    50% {
+      transform: translateY(-20px) translateX(10px);
+      opacity: 0.8;
+    }
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.95);
+      opacity: 0.5;
+    }
+
+    50% {
+      transform: scale(1.05);
+      opacity: 0.8;
+    }
+
+    100% {
+      transform: scale(0.95);
+      opacity: 0.5;
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  @keyframes typing-cursor {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes orbit {
+    0% {
+      transform: rotate(0deg) translateX(var(--orbit-r)) rotate(0deg);
+    }
+
+    100% {
+      transform: rotate(360deg) translateX(var(--orbit-r)) rotate(-360deg);
+    }
+  }
+
+  .aurora-blob {
+    animation: aurora 12s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .aurora-blob-2 {
+    animation: aurora 15s ease-in-out infinite reverse;
+    animation-delay: -4s;
+  }
+
+  .aurora-blob-3 {
+    animation: aurora 18s ease-in-out infinite;
+    animation-delay: -8s;
+  }
+
+  .shimmer-text {
+    background: linear-gradient(110deg,
+        rgba(255, 255, 255, 0) 30%,
+        rgba(255, 255, 255, 0.12) 50%,
+        rgba(255, 255, 255, 0) 70%);
+    background-size: 200% 100%;
+    animation: shimmer 4s ease-in-out infinite;
+  }
+
+  .glass-hero {
+    @apply backdrop-blur-3xl border border-white/[0.08];
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03) inset, 0 16px 48px -8px rgba(0, 0, 0, 0.35);
+  }
+
+  .glass-card-premium {
+    @apply bg-slate-900/40 backdrop-blur-xl border border-white/10 shadow-2xl;
+    box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  }
+
+  .glass-card-premium:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.3), inset 0 0 20px -10px rgba(59, 130, 246, 0.2);
+    border-color: rgba(59, 130, 246, 0.3);
+  }
+
+  .glass-hero {
+    @apply bg-slate-900/60 backdrop-blur-2xl border border-white/10;
+    box-shadow: inset 0 0 40px -10px rgba(59, 130, 246, 0.1);
+  }
+
+  /* 2026 Button Shine Effect */
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-shine::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(105deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.4) 40%,
+        rgba(255, 255, 255, 0.2) 45%,
+        transparent 60%);
+    animation: shine 4s infinite linear;
+    pointer-events: none;
+  }
+
+  @keyframes shine {
+    0% {
+      transform: translateX(-100%) skewX(-15deg);
+    }
+
+    20% {
+      transform: translateX(100%) skewX(-15deg);
+    }
+
+    100% {
+      transform: translateX(100%) skewX(-15deg);
+    }
+  }
+
+  .gradient-text-hero {
+    @apply bg-clip-text bg-gradient-to-r from-white via-cyan-100 to-blue-200;
+    filter: drop-shadow(0 0 15px rgba(59, 130, 246, 0.5));
+  }
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020408;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.4), rgba(255, 255, 255, 0.05));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* الأرقام في شريط الإحصائيات: داكن في الوضع الفاتح، أبيض في الداكن */
+.stat-number {
+  font-variant-numeric: tabular-nums;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* الوضع الفاتح: أرقام داكنة واضحة على الخلفية الفاتحة */
+html:not(.dark) .stat-number,
+.landing-madar .stat-number {
+  background: linear-gradient(to bottom, #0f172a 0%, #334155 100%);
+}
+
+/* الوضع الداكن: أرقام بيضاء فقط عندما يكون الثيم داكن على html */
+html.dark .stat-number,
+html.dark .landing-madar .stat-number {
+  background: linear-gradient(to bottom, #fff 0%, rgba(255, 255, 255, 0.7) 100%);
+}
+
+/* Section decoration effects */
+@keyframes rotate-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rotate-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes slide-up-fade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rotate-slow {
+  animation: rotate-slow 30s linear infinite;
+}
+
+.rotate-reverse {
+  animation: rotate-reverse 25s linear infinite;
+}
+
+.pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+/* Modern Architecture Grid Background */
+.arch-grid {
+  background-size: 50px 50px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 0%, black 40%, transparent 100%);
+}
+
+.grid-fade-in {
+  animation: gridFade 2s ease-out forwards;
+}
+
+@keyframes gridFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Section decorations */
+.section-glow-blue {
+  background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 50%);
+}
+
+.section-glow-cyan {
+  background: radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.08) 0%, transparent 50%);
+}
+
+.section-glow-emerald {
+  background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.08) 0%, transparent 50%);
+}
+
+.section-glow-center {
+  background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+}
+
+.feature-card-glow:hover {
+  box-shadow:
+    0 0 30px -5px rgba(59, 130, 246, 0.15),
+    inset 0 0 20px -10px rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+.line-decoration {
+  width: 1px;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, rgba(59, 130, 246, 0.3), transparent);
+}
+
+/* Landing Madar: نمط لوني واحد أزرق حديث blue/sky */
+.landing-madar .section-glow-center {
+  background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.06) 0%, transparent 70%);
+}
+
+.landing-madar .feature-card-glow:hover {
+  box-shadow:
+    0 0 30px -5px rgba(14, 165, 233, 0.15),
+    inset 0 0 20px -10px rgba(59, 130, 246, 0.1);
+  border-color: rgba(14, 165, 233, 0.2);
+}
+
+.landing-madar .line-decoration {
+  background: linear-gradient(to bottom, transparent, rgba(59, 130, 246, 0.3), transparent);
+}
+
+/* ========== لعبة المدار — Game-like theme ========== */
+.starfield {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+  animation: star-twinkle 3s ease-in-out infinite;
+}
+
+.star--small {
+  width: 1px;
+  height: 1px;
+  opacity: 0.7;
+  animation-duration: 4s;
+  animation-delay: 0.5s;
+}
+
+.star--medium {
+  width: 2px;
+  height: 2px;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+  animation-duration: 2.5s;
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* ========== تجربة الفضاء / السماء في اللعبة ========== */
+/* نجم رماية — يمر عبر الشاشة */
+.shooting-star {
+  position: absolute;
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0%, rgba(147, 197, 253, 0.5) 40%, transparent 100%);
+  border-radius: 2px;
+  transform-origin: left center;
+  pointer-events: none;
+  animation: shooting-star-fly 2.5s ease-in-out infinite;
+  opacity: 0;
+}
+
+/* عبور سريع ثم انتظار طويل لتبدو متقطعة */
+@keyframes shooting-star-fly {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scaleX(1);
+  }
+  1% { opacity: 0.9; }
+  12% {
+    opacity: 0.6;
+    transform: translate(380px, 180px) scaleX(1);
+  }
+  13% { opacity: 0; }
+  100% {
+    opacity: 0;
+    transform: translate(380px, 180px) scaleX(1);
+  }
+}
+
+.shooting-star--reverse {
+  background: linear-gradient(90deg, transparent 0%, rgba(147, 197, 253, 0.5) 60%, rgba(255, 255, 255, 0.9) 100%);
+  animation-name: shooting-star-fly-reverse;
+}
+
+@keyframes shooting-star-fly-reverse {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scaleX(-1);
+  }
+  1% { opacity: 0.9; }
+  12% {
+    opacity: 0.6;
+    transform: translate(-380px, 140px) scaleX(-1);
+  }
+  13% { opacity: 0; }
+  100% {
+    opacity: 0;
+    transform: translate(-380px, 140px) scaleX(-1);
+  }
+}
+
+/* سديم — شريط ضبابي كالمجرة */
+.space-nebula {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 100% 40% at 20% 30%, rgba(59, 130, 246, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 60% at 80% 60%, rgba(14, 165, 233, 0.08) 0%, transparent 45%),
+    radial-gradient(ellipse 120% 30% at 50% 80%, rgba(99, 102, 241, 0.06) 0%, transparent 50%);
+}
+
+/* أفق فضائي — توهج أسفل الشاشة كأننا فوق الغلاف */
+.space-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 50%;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(59, 130, 246, 0.08) 0%, rgba(14, 165, 233, 0.03) 30%, transparent 100%);
+}
+
+/* كوكب/قمر بعيد — دائرة ناعمة في الخلفية */
+.space-distant-planet {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(148, 163, 184, 0.25), rgba(71, 85, 105, 0.15) 50%, rgba(30, 41, 59, 0.2));
+  box-shadow: inset -10px -10px 30px rgba(0, 0, 0, 0.3), 0 0 60px rgba(59, 130, 246, 0.08);
+  pointer-events: none;
+}
+
+/* ========== تفاعلات محاكاة لعبة ========== */
+/* خط المسح عند ظهور القسم */
+.section-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.7), transparent);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.game-section-wrap {
+  overflow: hidden;
+}
+
+/* زر الإطلاق — شريط التقدم */
+.launch-progress-fill {
+  border-radius: inherit;
+  z-index: 0;
+}
+
+/* بادج "SELECTED" يظهر فقط عند تمرير المؤشر على البطاقة (لا يظهر افتراضياً) */
+.card-selected-badge {
+  position: absolute;
+  top: 0.75rem;
+  inset-inline-end: 0.75rem;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: rgba(56, 189, 248, 0.95);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.landing-madar .game-card-interactive:hover .card-selected-badge {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mission-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(56, 189, 248, 0.95);
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(14, 165, 233, 0.08));
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 4px;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.game-panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.7) 0%, rgba(15, 23, 42, 0.4) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+    0 0 30px -10px rgba(59, 130, 246, 0.2),
+    0 8px 32px -8px rgba(0, 0, 0, 0.4);
+}
+
+.game-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.4), transparent);
+  border-radius: 16px 16px 0 0;
+  opacity: 0.8;
+}
+
+.game-panel:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+    0 0 40px -8px rgba(59, 130, 246, 0.3),
+    0 12px 40px -8px rgba(0, 0, 0, 0.5);
+}
+
+.game-btn-primary {
+  position: relative;
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 50%, #2563eb 100%);
+  background-size: 200% 200%;
+  color: #fff;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 0 30px -5px rgba(59, 130, 246, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.game-btn-primary:hover {
+  background-position: 100% 0;
+  box-shadow: 0 0 45px -5px rgba(14, 165, 233, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+/* فاصل بين الأقسام — مسافة كبيرة فوق الخط حتى لا يبدو لاصقاً بأسفل القسم */
+.orbit-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 4rem 0 2.5rem 0;
+  margin-top: 2rem;
+}
+
+.orbit-divider-line {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.5), transparent);
+}
+
+.orbit-divider-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.8);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+  animation: orbit-dot-pulse 2s ease-in-out infinite;
+}
+
+@keyframes orbit-dot-pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+.game-title {
+  text-shadow: 0 0 40px rgba(59, 130, 246, 0.25);
+}
+
+.hero-orbit-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.35em;
+  color: rgba(147, 197, 253, 0.9);
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+}
+
+/* شريط تقدم التمرير — Mission progress */
+.mission-progress-bar {
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+}
+
+/* رقم المهمة فوق كل قسم */
+.mission-number {
+  text-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+}
+
+/* إطار HUD في الهيرو — زوايا فقط */
+.hero-hud-frame::before,
+.hero-hud-frame::after {
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-color: rgba(56, 189, 248, 0.35);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+}
+
+.hero-hud-frame::before {
+  top: 1.5rem;
+  left: 1.5rem;
+  border-top-width: 2px;
+  border-left-width: 2px;
+  border-radius: 4px 0 0 0;
+}
+
+.hero-hud-frame::after {
+  top: 1.5rem;
+  right: 1.5rem;
+  border-top-width: 2px;
+  border-right-width: 2px;
+  border-radius: 0 4px 0 0;
+}
+
+.hero-hud-frame .hero-hud-corners-b {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.hero-hud-frame .hero-hud-corners-b::before,
+.hero-hud-frame .hero-hud-corners-b::after {
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-color: rgba(56, 189, 248, 0.35);
+  border-style: solid;
+  border-width: 0;
+  border-bottom-width: 2px;
+}
+
+.hero-hud-frame .hero-hud-corners-b::before {
+  bottom: 0;
+  left: 1.5rem;
+  border-left-width: 2px;
+  border-radius: 0 0 0 4px;
+}
+
+.hero-hud-frame .hero-hud-corners-b::after {
+  bottom: 0;
+  right: 1.5rem;
+  border-right-width: 2px;
+  border-radius: 0 0 4px 0;
+}
+
+/* خط مسح خفيف — Scan line (اختياري، غامرة) */
+.landing-madar::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  opacity: 0.35;
+}
+
+/* (تعطيل مؤشر مخصص سابقاً كان يخفي المؤشر على سطح المكتب للح landing-madar) */
+
+/* ========== الوضع الفاتح للاندينج ========== */
+html:not(.dark) .landing-madar .game-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.85) 100%);
+  border-color: rgba(56, 189, 248, 0.25);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04) inset, 0 4px 24px -8px rgba(0, 0, 0, 0.08);
+}
+html:not(.dark) .landing-madar .game-panel:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06) inset, 0 8px 32px -8px rgba(0, 0, 0, 0.12);
+}
+html:not(.dark) .landing-madar .mission-badge {
+  color: rgb(7 89 133);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(14, 165, 233, 0.08));
+  border-color: rgba(14, 165, 233, 0.4);
+}
+html:not(.dark) .landing-madar .hero-orbit-label {
+  color: rgba(7, 89, 133, 0.9);
+}
+html:not(.dark) .landing-madar .orbit-divider-line {
+  background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.4), transparent);
+}
+html:not(.dark) .landing-madar .orbit-divider-dot {
+  background: rgba(14, 165, 233, 0.85);
+}
+html:not(.dark) .landing-madar .section-scan-line {
+  background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.5), transparent);
+}
+html:not(.dark) .landing-madar .card-selected-badge {
+  color: rgb(7 89 133);
+}
+html:not(.dark) .landing-madar .game-title {
+  text-shadow: 0 0 30px rgba(59, 130, 246, 0.15);
+}
+
+/* ========== مؤشر بأسلوب ألعاب — توهج + ذيل + أنيميشن ========== */
+.custom-cursor-wrap .cursor-trail-dot {
+  transition: transform 0.09s linear, opacity 0.1s ease-out;
+  will-change: transform;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(147, 197, 253, 0.95),
+    rgba(56, 189, 248, 0.85) 50%,
+    rgba(14, 165, 233, 0.5) 100%
+  );
+}
+
+.custom-cursor-wrap .cursor-trail-glow {
+  box-shadow:
+    0 0 12px rgba(56, 189, 248, 0.6),
+    0 0 24px rgba(59, 130, 246, 0.35),
+    inset 0 0 8px rgba(255, 255, 255, 0.2);
+}
+
+/* هالة خارجية دوارة */
+.custom-cursor-wrap .cursor-aura {
+  width: 36px;
+  height: 36px;
+  transition: transform 0.05s linear;
+  will-change: transform;
+}
+
+.custom-cursor-wrap .cursor-aura-ring {
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 50%;
+  box-shadow:
+    0 0 20px rgba(56, 189, 248, 0.2),
+    inset 0 0 20px rgba(56, 189, 248, 0.05);
+}
+
+.custom-cursor-wrap .cursor-aura-ring::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: rgba(147, 197, 253, 0.9);
+  border-right-color: rgba(56, 189, 248, 0.5);
+  animation: cursor-aura-spin 3s linear infinite;
+}
+
+.custom-cursor-wrap .cursor-aura-ring::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  border-bottom-color: rgba(14, 165, 233, 0.6);
+  border-left-color: rgba(56, 189, 248, 0.3);
+  animation: cursor-aura-spin 2s linear infinite reverse;
+}
+
+@keyframes cursor-aura-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* نواة المؤشر الرئيسية */
+.custom-cursor-wrap .cursor-main {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.04s linear;
+  will-change: transform;
+}
+
+.custom-cursor-wrap .cursor-main-core {
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgba(255, 255, 255, 0.95),
+    rgba(147, 197, 253, 0.9) 40%,
+    rgba(56, 189, 248, 0.8) 70%,
+    rgba(14, 165, 233, 0.6) 100%
+  );
+  animation: cursor-core-pulse 1.8s ease-in-out infinite;
+  box-shadow:
+    0 0 20px rgba(56, 189, 248, 0.8),
+    0 0 40px rgba(59, 130, 246, 0.5),
+    inset 0 0 12px rgba(255, 255, 255, 0.4);
+}
+
+.custom-cursor-wrap .cursor-main-ring {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.04s linear;
+  will-change: transform;
+}
+
+.custom-cursor-wrap .cursor-main-ring-style {
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    0 0 12px rgba(255, 255, 255, 0.3),
+    inset 0 0 8px rgba(255, 255, 255, 0.2);
+}
+
+/* اللب الداخلي الساطع */
+.custom-cursor-wrap .cursor-inner {
+  width: 6px;
+  height: 6px;
+  transition: transform 0.02s linear;
+  will-change: transform;
+}
+
+.custom-cursor-wrap .cursor-inner-core {
+  background: radial-gradient(
+    circle at 30% 30%,
+    #fff,
+    rgba(224, 242, 254, 0.95) 100%
+  );
+  box-shadow:
+    0 0 10px rgba(255, 255, 255, 1),
+    0 0 20px rgba(56, 189, 248, 0.6),
+    inset 0 0 4px rgba(255, 255, 255, 0.8);
+}
+
+@keyframes cursor-core-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 20px rgba(56, 189, 248, 0.8),
+      0 0 40px rgba(59, 130, 246, 0.5),
+      inset 0 0 12px rgba(255, 255, 255, 0.4);
+    filter: brightness(1);
+  }
+  50% {
+    box-shadow:
+      0 0 28px rgba(56, 189, 248, 0.95),
+      0 0 50px rgba(59, 130, 246, 0.6),
+      inset 0 0 14px rgba(255, 255, 255, 0.5);
+    filter: brightness(1.15);
+  }
+}
+
+@media (pointer: coarse) {
+  .landing-madar,
+  .landing-madar * {
+    cursor: auto;
+  }
+  .landing-madar .custom-cursor-wrap {
+    display: none;
+  }
+}
+
+.orbit-ring {
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* ===== Hero 2026: Gradient Waves ===== */
+@keyframes gradient-wave {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.4;
+  }
+
+  33% {
+    transform: translate(2%, -3%) scale(1.05);
+    opacity: 0.5;
+  }
+
+  66% {
+    transform: translate(-2%, 2%) scale(0.98);
+    opacity: 0.35;
+  }
+}
+
+@keyframes gradient-wave-2 {
+
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0.25;
+  }
+
+  50% {
+    transform: translate(-3%, -2%) rotate(5deg);
+    opacity: 0.4;
+  }
+}
+
+@keyframes mesh-float {
+
+  0%,
+  100% {
+    transform: translate(var(--mx, 0), var(--my, 0)) scale(1);
+  }
+
+  50% {
+    transform: translate(calc(var(--mx, 0) + 15px), calc(var(--my, 0) - 10px)) scale(1.02);
+  }
+}
+
+.hero-gradient-wave {
+  position: absolute;
+  inset: -50%;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: gradient-wave 12s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hero-gradient-wave-2 {
+  animation: gradient-wave-2 15s ease-in-out infinite reverse;
+  animation-delay: -5s;
+}
+
+.hero-mesh-layer {
+  background-size: 60px 60px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  transition: transform 0.2s ease-out;
+  will-change: transform;
+}
+
+/* Light mode hero overrides */
+.landing-light .hero-mesh-layer,
+.landing-light .arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+}
+
+.landing-light .hero-gradient-wave {
+  opacity: 0.5;
+}
+
+.code-window-reflection {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, transparent 50%, rgba(255, 255, 255, 0.01) 100%);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+
+/* --- Documentation Specific Overrides --- */
+
+/* Sidebar Styling */
+.fd-sidebar {
+  @apply border-r border-white/5 bg-fd-background/40 backdrop-blur-2xl px-2;
+}
+
+[dir="rtl"] .fd-sidebar {
+  @apply border-l border-r-0;
+}
+
+.fd-sidebar-item {
+  @apply rounded-xl transition-all duration-300 font-medium text-fd-muted-foreground hover:text-white hover:bg-white/5 mx-1 mb-0.5;
+}
+
+.fd-sidebar-item-active {
+  @apply bg-fd-primary/10 text-fd-primary font-bold border-r-2 border-fd-primary;
+  box-shadow: inset 0 0 20px rgba(59, 130, 246, 0.1);
+}
+
+[dir="rtl"] .fd-sidebar-item-active {
+  @apply border-r-0 border-l-2;
+}
+
+/* Navbar Premium touch */
+.fd-nav {
+  @apply border-b border-white/5 bg-fd-background/60 backdrop-blur-xl shadow-lg shadow-black/20 sticky top-0 z-50;
+}
+
+/* Search Dialog */
+.fd-search-modal input {
+  @apply bg-white/5 border-none focus:ring-1 focus:ring-fd-primary/50 transition-all rounded-xl;
+}
+
+/* Documentation Content Typography */
+.fd-docs-title {
+  @apply text-4xl md:text-5xl font-black tracking-tight mb-6 text-slate-900 dark:text-transparent leading-[1.1];
+}
+
+.dark .fd-docs-title {
+  background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.prose h1 {
+  @apply text-slate-900 dark:text-white;
+}
+
+.prose h2 {
+  @apply text-2xl md:text-3xl font-black mt-8 mb-6 tracking-tight text-slate-900 dark:text-white/90 border-b border-black/5 dark:border-white/5 pb-3;
+}
+
+.prose h3 {
+  @apply text-xl md:text-2xl font-bold mt-8 mb-4 tracking-tight text-slate-800 dark:text-white/80;
+}
+
+.prose h4,
+.prose h5,
+.prose h6 {
+  @apply text-slate-800 dark:text-white/80 font-bold;
+}
+
+.prose p {
+  @apply text-[17px] leading-relaxed text-slate-700 dark:text-fd-muted-foreground mb-6 font-medium;
+}
+
+.prose strong {
+  @apply text-slate-900 dark:text-white font-bold;
+}
+
+/* Table of Contents */
+.fd-toc {
+  @apply border-l border-white/5 text-[13px] py-8;
+}
+
+[dir="rtl"] .fd-toc {
+  @apply border-r border-l-0;
+}
+
+.fd-toc-item {
+  @apply text-fd-muted-foreground hover:text-white transition-colors duration-200 py-1.5;
+}
+
+.fd-toc-item-active {
+  @apply text-fd-primary font-bold border-l-2 border-fd-primary pl-4 transition-all relative;
+}
+
+.fd-toc-item-active::after {
+  content: "";
+  @apply absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 bg-fd-primary/20 blur-md rounded-full -z-10;
+}
+
+[dir="rtl"] .fd-toc-item-active {
+  @apply border-l-0 border-r-2 pr-4 pl-0;
+}
+
+[dir="rtl"] .fd-toc-item-active::after {
+  @apply left-auto right-0;
+}
+
+.fd-step {
+  padding-inline-start: 1.75rem;
+}
+
+/* Fix cursor disappearing in light mode or specifically in landing madar */
+body {
+  cursor: auto !important;
+}
+.landing-madar, .landing-madar * {
+  cursor: auto;
+}

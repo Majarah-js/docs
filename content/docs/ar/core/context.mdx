@@ -1,0 +1,21 @@
+---
+title: "السياق"
+description: "الوصول إلى بيانات الطلب والاستجابة داخل المعالجات"
+---
+
+# السياق في Majarah
+
+السياق (`Context`) يوفر لك:
+
+- معلومات الطلب (`request`)
+- كائنات الاستجابة
+- القيم المشتركة التي تضيفها عبر Plugins
+
+مثال:
+
+```ts
+app.get("/hello", ({ request }) => {
+  const userAgent = request.headers.get("user-agent");
+  return { ok: true, userAgent };
+});
+```
